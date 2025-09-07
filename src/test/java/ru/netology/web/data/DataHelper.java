@@ -10,12 +10,11 @@ public class DataHelper {
         return new AuthInfo("vasya", "qwerty123");
     } //валидный пользователь
 
-    public static VerificationCode getVerificationCode(AuthInfo authInfo) {
+    public static VerificationCode getVerificationCode() {
         return new VerificationCode("12345");
     } //ввод кода для верификации
 
-
-    public static CardInfo getFirstCardInfo() {
+        public static CardInfo getFirstCardInfo() {
         return new CardInfo("5559 0000 0000 0001", "92df3f1c-a033-48e6-8390-206f6b1f56c0");
     }
 

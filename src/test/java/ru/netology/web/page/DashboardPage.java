@@ -33,8 +33,8 @@ public class DashboardPage {
     }
     //нажимаем на выбранную карту
 
-    private SelenideElement getCard(DataHelper.CardInfo cardInfo) {
-        return cards.findBy(Condition.attribute("data-test-id", cardInfo));
+    private SelenideElement getCard (DataHelper.CardInfo cardInfo) {
+        return cards.find(Condition.attribute("data-test-id", cardInfo.getTestId()));
     }
     //метод получения нужной карты из коллекции
 

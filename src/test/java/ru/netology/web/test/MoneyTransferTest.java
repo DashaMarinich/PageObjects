@@ -1,16 +1,16 @@
 package ru.netology.web.test;
 
-
 import com.codeborne.selenide.Selenide;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.netology.web.data.DataHelper;
 import ru.netology.web.page.DashboardPage;
+import ru.netology.web.page.LoginPage;
+
+
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static ru.netology.web.data.DataHelper.generateValidAmount;
 import static ru.netology.web.data.DataHelper.*;
-
-
 
 
 public class MoneyTransferTest {
@@ -24,7 +24,7 @@ public class MoneyTransferTest {
 
         @BeforeEach
         void setup() {
-                var loginPage = Selenide.open("http://localhost:9999", loginPage.class);
+                var loginPage = Selenide.open("http://localhost:9999", LoginPage.class);
                 var authInfo = DataHelper.getAuthInfo();
                 var verificationPage = loginPage.validLogin(authInfo);
                 var verificationCode = DataHelper.getVerificationCode();
@@ -33,6 +33,7 @@ public class MoneyTransferTest {
                 secondCardInfo = DataHelper.getSecondCardInfo();
                 firstCardBalance = dashboardPage.getCardBalance(firstCardInfo);
                 secondCardBalance = dashboardPage.getCardBalance(secondCardInfo);
+
         }
 
 
@@ -43,15 +44,12 @@ public class MoneyTransferTest {
                 var expectedBalanceSecondCard = secondCardBalance + amount;
                 var transferPage = dashboardPage.selectCardToTransfer(secondCardInfo);
                 dashboardPage = transferPage.makeValidTransfer(String.valueOf(amount), firstCardInfo);
-                //dashboardPage.reloadDashboardPage();
                 assertAll(
                         () -> dashboardPage.chechCardBalance(firstCardInfo, expectedBalanceFirstCard),
                         () -> dashboardPage.chechCardBalance(secondCardInfo, expectedBalanceSecondCard)
 
                 );
         }
-
-
 
 
 }
